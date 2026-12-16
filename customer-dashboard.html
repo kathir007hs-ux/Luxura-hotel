@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | LUXORA HOTELS</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand">LUXORA <span>HOTELS</span></a>
+
+  <nav>
+    <a class="active" href="customer-dashboard.html">Dashboard</a>
+    <a href="#bookings">My Bookings</a>
+    <a href="#profile">My Profile</a>
+    <a href="room.html">Explore Rooms</a>
+  </nav>
+
+  <button id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CUSTOMER PORTAL</p>
+      <h1>My Dashboard</h1>
+    </div>
+    <div class="user-info">
+      <div class="avatar" id="userAvatar">G</div>
+      <span id="userName">Guest</span>
+    </div>
+  </header>
+
+  <section class="welcome-section">
+    <div>
+      <p>WELCOME BACK</p>
+      <h2>Hello, <span id="welcomeName">Guest</span></h2>
+      <p>Manage your reservations and discover your next stay.</p>
+    </div>
+    <a href="room.html" class="explore-btn">Explore Rooms</a>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <p>Total Bookings</p>
+      <h2 id="totalBookings">0</h2>
+    </article>
+    <article class="stat-card">
+      <p>Upcoming Stays</p>
+      <h2 id="upcomingBookings">0</h2>
+    </article>
+    <article class="stat-card">
+      <p>Completed Stays</p>
+      <h2 id="completedBookings">0</h2>
+    </article>
+  </section>
+
+  <section class="content-panel" id="bookings">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">RESERVATIONS</p>
+        <h2>My Bookings</h2>
+      </div>
+      <a href="room.html">Book a Room</a>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Room</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="bookingTable">
+          <tr>
+            <td colspan="6" class="empty-state">
+              Loading your bookings...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="bookingMessage" class="message" aria-live="polite"></p>
+  </section>
+
+  <section class="content-panel profile-panel" id="profile">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ACCOUNT DETAILS</p>
+        <h2>My Profile</h2>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <div>
+        <label>Full Name</label>
+        <p id="profileName">Loading...</p>
+      </div>
+      <div>
+        <label>Email Address</label>
+        <p id="profileEmail">Loading...</p>
+      </div>
+      <div>
+        <label>Phone Number</label>
+        <p id="profilePhone">Not available</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 LUXORA HOTELS. All rights reserved.</footer>
+</main>
+
+<script src="config.js"></script>
+<script src="customer-dashboard.js"></script>
+</body>
+</html>

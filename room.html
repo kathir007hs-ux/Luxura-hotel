@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites | LUXORA HOTELS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LUXORA <small>HOTELS</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav class="nav" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="room.html" class="active">Rooms & Suites</a>
+        <a href="index.html#facilities">Facilities</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup-btn">Sign Up</a>
+    </div>
+</header>
+
+<section class="rooms-hero">
+    <div>
+        <span class="eyebrow">LUXORA ACCOMMODATION</span>
+        <h1>Rooms & <span>Suites</span></h1>
+        <p>Find a space that feels just right for your journey.</p>
+    </div>
+</section>
+
+<main class="section all-rooms-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+            <h2>Discover Your Stay</h2>
+            <p>Choose from our thoughtfully designed accommodation.</p>
+        </div>
+    </div>
+
+    <div class="room-filter">
+        <button class="filter-btn active" data-filter="all">All Rooms</button>
+        <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+        <button class="filter-btn" data-filter="premium">Premium</button>
+        <button class="filter-btn" data-filter="family">Family</button>
+        <button class="filter-btn" data-filter="royal">Royal Suite</button>
+    </div>
+
+    <div class="room-grid all-room-grid">
+
+        <article class="room-card" data-category="deluxe">
+            <div class="room-image">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85" alt="Deluxe Room">
+                <span class="room-tag">POPULAR</span>
+            </div>
+            <div class="room-info">
+                <div class="room-title">
+                    <h3>Deluxe Room</h3>
+                    <span>★ 4.8</span>
+                </div>
+                <p>Elegant interiors and comfortable accommodation for a relaxing stay.</p>
+                <div class="room-features">
+                    <span>Wi-Fi</span><span>AC</span><span>King Bed</span>
+                </div>
+                <div class="room-footer">
+                    <strong>₹2,999 <small>/ night</small></strong>
+                    <a href="booking.html?room=deluxe" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="room-card" data-category="premium">
+            <div class="room-image">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Premium Suite">
+            </div>
+            <div class="room-info">
+                <div class="room-title">
+                    <h3>Premium Suite</h3>
+                    <span>★ 4.9</span>
+                </div>
+                <p>Spacious living areas with thoughtfully selected premium amenities.</p>
+                <div class="room-features">
+                    <span>Wi-Fi</span><span>AC</span><span>Lounge</span>
+                </div>
+                <div class="room-footer">
+                    <strong>₹4,999 <small>/ night</small></strong>
+                    <a href="booking.html?room=premium" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="room-card" data-category="family">
+            <div class="room-image">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=85" alt="Family Room">
+            </div>
+            <div class="room-info">
+                <div class="room-title">
+                    <h3>Family Room</h3>
+                    <span>★ 4.7</span>
+                </div>
+                <p>More room for families to enjoy a comfortable stay together.</p>
+                <div class="room-features">
+                    <span>Wi-Fi</span><span>AC</span><span>Family Bed</span>
+                </div>
+                <div class="room-footer">
+                    <strong>₹5,999 <small>/ night</small></strong>
+                    <a href="booking.html?room=family" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="room-card" data-category="royal">
+            <div class="room-image">
+                <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=85" alt="Royal Suite">
+            </div>
+            <div class="room-info">
+                <div class="room-title">
+                    <h3>Royal Suite</h3>
+                    <span>★ 5.0</span>
+                </div>
+                <p>An elevated stay with elegant interiors and exclusive comfort.</p>
+                <div class="room-features">
+                    <span>Wi-Fi</span><span>AC</span><span>Luxury Bath</span>
+                </div>
+                <div class="room-footer">
+                    <strong>₹7,999 <small>/ night</small></strong>
+                    <a href="booking.html?room=royal" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <p id="noRooms" class="no-rooms" hidden>No rooms found in this category.</p>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-main">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">L</span>
+                <span>LUXORA <small>HOTELS</small></span>
+            </a>
+            <p>Stay beautifully. Experience thoughtfully.</p>
+        </div>
+        <div>
+            <h4>Explore</h4>
+            <a href="index.html">Home</a>
+            <a href="room.html">Rooms</a>
+        </div>
+        <div>
+            <h4>Guest Services</h4>
+            <a href="login.html">My Account</a>
+            <a href="login.html">My Bookings</a>
+        </div>
+        <div>
+            <h4>Information</h4>
+            <a href="index.html#contact">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2026 LUXORA HOTELS. All rights reserved.</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="room.js"></script>
+</body>
+</html>

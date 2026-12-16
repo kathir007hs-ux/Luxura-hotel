@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | LUXORA HOTELS</title>
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    body {
+      background: #14283f;
+    }
+
+    .admin-card {
+      border-top: 4px solid #c4a66a;
+    }
+
+    .admin-label {
+      display: inline-block;
+      background: #f5eddd;
+      color: #8a6a32;
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <a class="brand" href="index.html" style="color:white">
+      LUXORA <span>HOTELS</span>
+    </a>
+
+    <div class="auth-card admin-card">
+      <span class="admin-label">ADMINISTRATION PORTAL</span>
+      <h1>Admin Login</h1>
+      <p class="subtitle">Authorized administrators only.</p>
+
+      <form id="adminLoginForm">
+        <label for="adminEmail">Admin Email</label>
+        <input id="adminEmail" type="email"
+               placeholder="Enter admin email" required>
+
+        <label for="adminPassword">Password</label>
+        <div class="password-field">
+          <input id="adminPassword" type="password"
+                 placeholder="Enter password" required>
+          <button type="button" class="toggle-password"
+                  data-target="adminPassword">Show</button>
+        </div>
+
+        <button class="primary-btn" type="submit">
+          Secure Admin Login
+        </button>
+      </form>
+
+      <p class="auth-message" id="authMessage" aria-live="polite"></p>
+      <a class="back-home" href="index.html">Back to Website</a>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="admin-login.js"></script>
+</body>
+</html>

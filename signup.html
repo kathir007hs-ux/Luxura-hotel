@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | LUXORA HOTELS</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <a class="brand" href="index.html">LUXORA <span>HOTELS</span></a>
+
+    <div class="auth-card">
+      <p class="eyebrow">JOIN LUXORA</p>
+      <h1>Create Account</h1>
+      <p class="subtitle">Create an account to manage your stays.</p>
+
+      <form id="signupForm">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text"
+               placeholder="Enter your full name"
+               maxlength="100" required>
+
+        <label for="signupEmail">Email Address</label>
+        <input id="signupEmail" type="email"
+               placeholder="Enter your email" required>
+
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel"
+               placeholder="Enter your phone number"
+               pattern="[0-9+ \-]{7,18}" required>
+
+        <label for="signupPassword">Password</label>
+        <div class="password-field">
+          <input id="signupPassword" type="password"
+                 placeholder="Minimum 8 characters"
+                 minlength="8" required>
+          <button type="button" class="toggle-password"
+                  data-target="signupPassword">Show</button>
+        </div>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="password-field">
+          <input id="confirmPassword" type="password"
+                 placeholder="Confirm your password"
+                 minlength="8" required>
+          <button type="button" class="toggle-password"
+                  data-target="confirmPassword">Show</button>
+        </div>
+
+        <button class="primary-btn" type="submit">
+          Create Account
+        </button>
+      </form>
+
+      <p class="auth-message" id="authMessage" aria-live="polite"></p>
+
+      <p class="switch-auth">
+        Already registered?
+        <a href="login.html">Sign In</a>
+      </p>
+
+      <a class="back-home" href="index.html">Back to Home</a>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

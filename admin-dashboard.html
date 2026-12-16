@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | LUXORA HOTELS</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="index.html">
+      LUXORA <span>HOTELS</span><small>ADMINISTRATION</small>
+    </a>
+    <nav>
+      <a class="active" href="#overview">Overview</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#rooms">Rooms</a>
+    </nav>
+    <button id="adminLogout" class="admin-logout" type="button">Logout</button>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar" id="overview">
+      <div>
+        <p class="eyebrow">LUXORA MANAGEMENT</p>
+        <h1>Admin Dashboard</h1>
+      </div>
+      <span class="admin-tag">ADMINISTRATOR</span>
+    </header>
+    <p id="dashboardMessage" class="message" aria-live="polite"></p>
+
+    <section class="admin-stats">
+      <article class="admin-stat"><p>Active Rooms</p><h2 id="totalRooms">—</h2></article>
+      <article class="admin-stat"><p>Total Bookings</p><h2 id="totalBookings">—</h2></article>
+      <article class="admin-stat"><p>Customers</p><h2 id="totalCustomers">—</h2></article>
+      <article class="admin-stat"><p>Pending Bookings</p><h2 id="pendingBookings">—</h2></article>
+      <article class="admin-stat"><p>Confirmed Bookings</p><h2 id="confirmedBookings">—</h2></article>
+    </section>
+
+    <section class="admin-panel" id="bookings">
+      <div class="panel-heading">
+        <h2>Booking Requests</h2>
+        <button id="refreshBookings" class="refresh-btn" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Customer</th><th>Room</th><th>Check-in</th>
+              <th>Amount</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminBookingTable">
+            <tr><td colspan="7" class="empty-state">Loading bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="bookingStatusMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-panel" id="rooms">
+      <div class="panel-heading">
+        <h2>Room Management</h2>
+        <button id="refreshRooms" class="refresh-btn" type="button">Refresh</button>
+      </div>
+      <form id="roomForm" class="room-form">
+        <input id="roomName" type="text" placeholder="Room name" maxlength="120" required>
+        <input id="roomCategory" type="text" placeholder="Category" maxlength="50" required>
+        <input id="roomPrice" type="number" placeholder="Price per night" min="0" step="0.01" required>
+        <input id="roomCapacity" type="number" placeholder="Guest capacity" min="1" required>
+        <input id="roomTotalRooms" type="number" placeholder="Rooms available" min="1" value="1" required>
+        <button type="submit">Add Room</button>
+      </form>
+      <p id="roomStatusMessage" class="message" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Capacity</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminRoomTable">
+            <tr><td colspan="6" class="empty-state">Loading rooms...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>© 2026 LUXORA HOTELS. All rights reserved.</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

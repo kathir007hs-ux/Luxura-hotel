@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Stay | LUXORA HOTELS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .booking-page {
+      max-width: 1100px;
+      margin: 55px auto;
+      padding: 20px;
+    }
+    .booking-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 30px;
+    }
+    .booking-panel, .summary-panel {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.07);
+    }
+    .booking-panel h2, .summary-panel h2 {
+      margin-bottom: 22px;
+      color: #14283f;
+    }
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .booking-form .full { grid-column: 1 / -1; }
+    .booking-form label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+    .booking-form input, .booking-form select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .booking-submit {
+      grid-column: 1 / -1;
+      padding: 15px;
+      background: #b99a5b;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .summary-total {
+      font-size: 20px;
+      font-weight: 700;
+      color: #a17c38;
+    }
+    .booking-note {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
+    @media(max-width: 750px) {
+      .booking-layout { grid-template-columns: 1fr; }
+      .booking-form { grid-template-columns: 1fr; }
+      .booking-form .full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">LUXORA <span>HOTELS</span></a>
+    <nav class="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="room.html">Rooms & Suites</a>
+      <a href="index.html#facilities">Facilities</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main class="booking-page">
+  <div class="booking-heading">
+    <p class="section-label">RESERVATION</p>
+    <h1>Book Your Stay</h1>
+    <p>Complete your details to request a reservation.</p>
+  </div>
+
+  <div class="booking-layout">
+    <section class="booking-panel">
+      <h2>Booking Details</h2>
+
+      <form id="bookingForm" class="booking-form">
+        <div class="full">
+          <label for="roomType">Room Type</label>
+          <select id="roomType" required>
+            <option value="">Loading rooms...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="checkIn">Check-in</label>
+          <input id="checkIn" type="date" required>
+        </div>
+
+        <div>
+          <label for="checkOut">Check-out</label>
+          <input id="checkOut" type="date" required>
+        </div>
+
+        <div class="full">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" required>
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+
+        <button class="booking-submit" type="submit">
+          Submit Booking Request
+        </button>
+      </form>
+    </section>
+
+    <aside class="summary-panel">
+      <h2>Booking Summary</h2>
+
+      <div class="summary-row">
+        <span>Room</span>
+        <strong id="summaryRoom">Deluxe Room</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Price per night</span>
+        <strong id="summaryPrice">₹3,500</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Number of nights</span>
+        <strong id="summaryNights">0</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Guests</span>
+        <strong id="summaryGuests">2</strong>
+      </div>
+
+      <div class="summary-row summary-total">
+        <span>Estimated Total</span>
+        <strong id="summaryTotal">₹0</strong>
+      </div>
+
+      <p class="booking-note">
+        Sign in is required to request a reservation. The backend checks
+        availability and calculates the final amount when you submit.
+      </p>
+      <p id="bookingMessage" class="booking-note" aria-live="polite"></p>
+    </aside>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>
