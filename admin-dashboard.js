@@ -1,5 +1,7 @@
 
-const API_BASE_URL = window.LUXORA_API_BASE_URL || "http://localhost:8080/api";
+const API_BASE_URL =
+  window.LUXORA_API_BASE_URL || "http://localhost:8080/api";
+
 const adminToken = sessionStorage.getItem("luxoraAdminToken");
 
 if (!adminToken) {
@@ -11,33 +13,67 @@ const headers = {
   "Authorization": `Bearer ${adminToken}`
 };
 
+let editingRoomId = null;
+
+// API REQUEST
+
 async function apiRequest(url, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${url}`, {
-    ...options,
-    headers: {
-      ...headers,
-      ...options.headers
-    }
-  });
+  let response;
+
+  try {
+    response = await fetch(`${API_BASE_URL}${url}`, {
+      ...options,
+      headers: {
+        ...headers,
+        ...options.headers
+      }
+    });
+  } catch (error) {
+    throw new Error(
+      "Cannot connect to server. Please check backend connection."
+    );
+  }
 
   if (response.status === 401 || response.status === 403) {
     sessionStorage.removeItem("luxoraAdminToken");
     window.location.replace("admin-login.html");
-    throw new Error("Administrator session expired or access denied.");
+    throw new Error("Admin session expired or access denied.");
+  }
+
+  if (response.status === 204) {
+    if (!response.ok) {
+      throw new Error(`HTTP Error ${response.status}`);
+    }
+    return null;
+  }
+
+  const text = await response.text();
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = { message: text };
   }
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || "Request failed.");
+    throw new Error(
+      data.message ||
+      data.error ||
+      data.detail ||
+      data.title ||
+      `HTTP Error ${response.status}`
+    );
   }
 
-  if (response.status === 204) return null;
-
-  return response.json();
+  return data;
 }
 
+// HELPERS
+
 function setMessage(id, message) {
-  document.getElementById(id).textContent = message;
+  const element = document.getElementById(id);
+  if (element) element.textContent = message;
 }
 
 function createCell(row, value) {
@@ -86,6 +122,7 @@ async function loadStats() {
 
     document.getElementById("confirmedBookings").textContent =
       data.confirmedBookings ?? 0;
+
   } catch (error) {
     setMessage("dashboardMessage", error.message);
   }
@@ -96,18 +133,17 @@ async function loadStats() {
 async function loadBookings() {
   const table = document.getElementById("adminBookingTable");
 
-  table.innerHTML = `
-    <tr><td colspan="7" class="empty-state">Loading...</td></tr>
-  `;
+  table.innerHTML =
+    '<tr><td colspan="7">Loading bookings...</td></tr>';
 
   try {
     const bookings = await apiRequest("/admin/bookings");
+
     table.replaceChildren();
 
-    if (!bookings.length) {
-      table.innerHTML = `
-        <tr><td colspan="7" class="empty-state">No bookings found.</td></tr>
-      `;
+    if (!Array.isArray(bookings) || bookings.length === 0) {
+      table.innerHTML =
+        '<tr><td colspan="7">No bookings found.</td></tr>';
       return;
     }
 
@@ -118,10 +154,12 @@ async function loadBookings() {
       createCell(row, booking.customerName);
       createCell(row, booking.roomName);
       createCell(row, formatDate(booking.checkIn));
+
       createCell(
         row,
         "₹" + Number(booking.totalAmount || 0).toLocaleString("en-IN")
       );
+
       createCell(row, booking.status);
 
       const actions = createCell(row, "");
@@ -144,6 +182,8 @@ async function loadBookings() {
       table.appendChild(row);
     });
 
+    setMessage("bookingStatusMessage", "");
+
   } catch (error) {
     setMessage("bookingStatusMessage", error.message);
   }
@@ -155,11 +195,13 @@ async function updateBookingStatus(id, status) {
   }
 
   try {
-    await apiRequest(`/admin/bookings/${id}/status?status=${encodeURIComponent(status)}`, {
-      method: "PUT"
-    });
+    await apiRequest(
+      `/admin/bookings/${id}/status?status=${encodeURIComponent(status)}`,
+      { method: "PUT" }
+    );
 
     setMessage("bookingStatusMessage", "Booking status updated.");
+
     await loadBookings();
     await loadStats();
 
@@ -173,14 +215,17 @@ async function updateBookingStatus(id, status) {
 async function loadRooms() {
   const table = document.getElementById("adminRoomTable");
 
+  table.innerHTML =
+    '<tr><td colspan="6">Loading rooms...</td></tr>';
+
   try {
     const rooms = await apiRequest("/rooms");
+
     table.replaceChildren();
 
-    if (!rooms.length) {
-      table.innerHTML = `
-        <tr><td colspan="6" class="empty-state">No rooms found.</td></tr>
-      `;
+    if (!Array.isArray(rooms) || rooms.length === 0) {
+      table.innerHTML =
+        '<tr><td colspan="6">No rooms found.</td></tr>';
       return;
     }
 
@@ -190,15 +235,23 @@ async function loadRooms() {
       createCell(row, room.id);
       createCell(row, room.name);
       createCell(row, room.category);
+
       createCell(
         row,
-        "₹" + Number(room.pricePerNight).toLocaleString("en-IN")
+        "₹" + Number(room.pricePerNight || 0).toLocaleString("en-IN")
       );
+
       createCell(row, room.capacity);
 
-      const actionCell = createCell(row, "");
+      const actions = createCell(row, "");
 
-      actionCell.appendChild(
+      actions.appendChild(
+        createActionButton("Edit", "edit-btn", () =>
+          editRoom(room)
+        )
+      );
+
+      actions.appendChild(
         createActionButton("Delete", "delete-btn", () =>
           deleteRoom(room.id)
         )
@@ -207,9 +260,47 @@ async function loadRooms() {
       table.appendChild(row);
     });
 
+    setMessage("roomStatusMessage", "");
+
   } catch (error) {
     setMessage("roomStatusMessage", error.message);
   }
+}
+
+// ADD / EDIT ROOM
+
+function editRoom(room) {
+  editingRoomId = room.id;
+
+  document.getElementById("roomName").value = room.name || "";
+  document.getElementById("roomCategory").value = room.category || "";
+  document.getElementById("roomPrice").value = room.pricePerNight ?? "";
+  document.getElementById("roomCapacity").value = room.capacity ?? 1;
+  document.getElementById("roomTotalRooms").value = room.totalRooms ?? 1;
+
+  const submitButton = document.querySelector("#roomForm button[type='submit']");
+  submitButton.textContent = "Update Room";
+
+  setMessage(
+    "roomStatusMessage",
+    `Editing room #${room.id}. Update the details and submit.`
+  );
+
+  document.getElementById("roomForm").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function resetRoomForm() {
+  editingRoomId = null;
+
+  document.getElementById("roomForm").reset();
+
+  document.getElementById("roomTotalRooms").value = 1;
+
+  const submitButton = document.querySelector("#roomForm button[type='submit']");
+  submitButton.textContent = "Add Room";
 }
 
 document.getElementById("roomForm").addEventListener("submit", async event => {
@@ -217,20 +308,45 @@ document.getElementById("roomForm").addEventListener("submit", async event => {
 
   const room = {
     name: document.getElementById("roomName").value.trim(),
-    category: document.getElementById("roomCategory").value,
+    category: document.getElementById("roomCategory").value.trim(),
     pricePerNight: Number(document.getElementById("roomPrice").value),
     capacity: Number(document.getElementById("roomCapacity").value),
-    totalRooms: Number(document.getElementById("roomTotalRooms").value)
+    totalRooms: Number(document.getElementById("roomTotalRooms").value),
+    active: true
   };
 
-  try {
-    await apiRequest("/admin/rooms", {
-      method: "POST",
-      body: JSON.stringify(room)
-    });
+  if (
+    !room.name ||
+    !room.category ||
+    room.pricePerNight < 0 ||
+    room.capacity < 1 ||
+    room.totalRooms < 1
+  ) {
+    setMessage("roomStatusMessage", "Please enter valid room details.");
+    return;
+  }
 
-    event.target.reset();
-    setMessage("roomStatusMessage", "Room added successfully.");
+  const isEditing = editingRoomId !== null;
+
+  try {
+    if (isEditing) {
+      await apiRequest(`/admin/rooms/${editingRoomId}`, {
+        method: "PUT",
+        body: JSON.stringify(room)
+      });
+
+      setMessage("roomStatusMessage", "Room updated successfully.");
+
+    } else {
+      await apiRequest("/admin/rooms", {
+        method: "POST",
+        body: JSON.stringify(room)
+      });
+
+      setMessage("roomStatusMessage", "Room added successfully.");
+    }
+
+    resetRoomForm();
 
     await loadRooms();
     await loadStats();
@@ -239,6 +355,8 @@ document.getElementById("roomForm").addEventListener("submit", async event => {
     setMessage("roomStatusMessage", error.message);
   }
 });
+
+// DELETE ROOM
 
 async function deleteRoom(id) {
   if (!confirm(`Delete room #${id}?`)) return;
@@ -249,6 +367,11 @@ async function deleteRoom(id) {
     });
 
     setMessage("roomStatusMessage", "Room deleted successfully.");
+
+    if (editingRoomId === id) {
+      resetRoomForm();
+    }
+
     await loadRooms();
     await loadStats();
 
